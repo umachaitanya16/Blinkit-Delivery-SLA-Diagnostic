@@ -91,7 +91,6 @@ def load_and_clean():
     orders_bengaluru= int((df['city']=='Bengaluru').sum())
     mean_delivery_min = df['delivery_min'].mean()
     median_delivery_min = df['delivery_min'].median()
-    
     return {
             'raw_rows': raw_rows,
             'duplicate_rows': duplicate_rows,

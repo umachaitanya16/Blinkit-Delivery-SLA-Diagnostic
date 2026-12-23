@@ -1,0 +1,16 @@
+# Data dictionary: orders_raw.csv
+
+One row per raw column (10 columns). Counts come from `outputs/part_a_results.txt`.
+
+| Table | Column | Meaning | Unit or allowed values | Owning team | Data-quality risk |
+|---|---|---|---|---|---|
+| orders_raw | order_id | Order number | Positive integer, one per order | Order management engineering | 60 exact duplicate rows (`duplicate_rows`) were the same order recorded twice; they were dropped, keeping the first. |
+| orders_raw | store_id | Dark store that served the order | Integer 1 to 12 | Dark-store operations | It is an identifier, not a quantity, so summing or averaging it means nothing (it is used only in the fingerprint check). It is more reliable than the cluster text for grouping. |
+| orders_raw | cluster | Dark-store cluster | 6 clusters: Andheri, Powai, Thane, Koramangala, Whitefield, HSR Layout | Dark-store operations | 17 distinct spellings (`distinct_cluster_spellings_before`) for 6 real clusters, including case and trailing-space differences; standardised to 6. |
+| orders_raw | city | City of the dark store | Mumbai or Bengaluru | Regional operations | Only two values and no defect found (4349 Mumbai, 4385 Bengaluru in the clean data), but a city average can hide differences between clusters. |
+| orders_raw | category | Product category of the order | 5 categories: Dairy & Bread, Fruits & Vegetables, Snacks & Beverages, Personal Care, Household | Category management | 10 distinct spellings (`distinct_category_spellings_before`) for 5 real categories, such as "and" versus "&" and lower case; standardised to 5. |
+| orders_raw | order_ts | Time the order was placed | Text `YYYY-MM-DD HH:MM:SS`, 5 Oct to 1 Nov 2026 | Order management engineering | Stored as text, so hour and date had to be derived; only 28 distinct dates (`distinct_order_dates`), so four weeks cannot separate a trend from noise. |
+| orders_raw | items | Number of items in the order | Integer, 1 or more | Merchandising | Not defective in this file, but order size drives picking time, so ignoring it would blame a cluster or hour for what a large basket caused. |
+| orders_raw | distance_km | Distance from dark store to customer | Kilometres, valid up to 10 | Delivery network planning | 42 impossible values over 10 km (`impossible_distance`), typed in the wrong unit; replaced with the median of the valid values (1.8000 km). |
+| orders_raw | riders_per_open_order | Riders online per open order when the order was placed | Ratio, positive decimal | Rider fleet management | No planted defect, but it moves with the evening peak (it is lower then), so it carries nearly the same information as `evening_peak` and distorts the regression in Part C. |
+| orders_raw | delivery_min | Minutes from order to delivery | Whole minutes, valid 1 to 90 | Dark-store operations | 266 blanks (`blank_delivery_min`), dropped; and 23 impossible values over 90 minutes (`impossible_delivery`), an extra zero typed, replaced with the median of the valid values (9.0000). |
