@@ -52,6 +52,15 @@ def main():
     test1_mean_a, test1_mean_b, test1_t, test1_df, test1_p_one_tail = helpers.welch_test(rest_minutes,bottleneck_minutes)
     test1_reject_h0 = test1_p_one_tail < 0.05
 
+    #Test-2
+    thane_minutes = df['delivery_min'][df['cluster'] == 'Thane']
+    powai_minutes = df['delivery_min'][df['cluster'] == 'Powai']
+    print(len(thane_minutes))
+    print(len(powai_minutes))
+    test2_mean_a, test2_mean_b, test2_t, test2_df, test2_p_one_tail = helpers.welch_test(thane_minutes,powai_minutes)
+    test2_reject_h0 = test2_p_one_tail < 0.05
+
+
     return cell_table, band_table, category_table, cluster_table,{
     'cells_with_150_or_more': cells_with_150_or_more,
     'bottleneck_1': bottleneck_1,
@@ -74,7 +83,13 @@ def main():
     'test1_t':test1_t,
     'test1_df':test1_df,
     'test1_p_one_tail':test1_p_one_tail, 
-    'test1_reject_h0':test1_reject_h0
+    'test1_reject_h0':test1_reject_h0,
+    'test2_mean_a':test2_mean_a, 
+    'test2_mean_b':test2_mean_b,
+    'test2_t':test2_t,
+    'test2_df':test2_df,
+    'test2_p_one_tail':test2_p_one_tail, 
+    'test2_reject_h0':test2_reject_h0
     }
 
 if __name__ == "__main__":
